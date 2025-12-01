@@ -15,7 +15,7 @@ if [ ! -d "$FRONTEND_DIR" ]; then
 fi
 
 cd "$FRONTEND_DIR"
-if [ -f package.json ] && grep -q ""build"" package.json; then
+if [ -f package.json ] && grep -q "build" package.json; then
   if command -v yarn >/dev/null 2>&1; then
     yarn build
   else

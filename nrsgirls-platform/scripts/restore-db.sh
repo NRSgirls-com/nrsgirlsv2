@@ -13,12 +13,12 @@ if [ -f .env ]; then
   # shellcheck disable=SC1090
   set -a; source .env; set +a
 fi
-if [ -z ""${DATABASE_URL:-}" ]; then
+if [ -z "${DATABASE_URL:-}" ]; then
   echo "DATABASE_URL not set."
   exit 1
 fi
 read -p "Restoring will overwrite the target database. Type 'yes' to continue: " confirm
-if [ ""${confirm}" != "yes" ]; then
+if [ "${confirm}" != "yes" ]; then
   echo "Aborted."
   exit 1
 fi

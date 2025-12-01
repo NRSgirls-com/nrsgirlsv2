@@ -2,7 +2,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT/backend" || { echo "backend directory missing"; exit 1; }
-if [ -f package.json ] && grep -q ""migrate:down"" package.json; then
+if [ -f package.json ] && grep -q "migrate:down" package.json; then
   if command -v yarn >/dev/null 2>&1; then
     yarn migrate:down
   else

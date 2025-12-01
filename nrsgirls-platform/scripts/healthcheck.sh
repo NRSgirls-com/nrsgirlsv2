@@ -6,7 +6,7 @@ if [ -f .env ]; then
   set -a; source .env; set +a
 fi
 # check DB
-if [ -n ""${DATABASE_URL:-}" ]; then
+if [ -n "${DATABASE_URL:-}" ]; then
   echo "Checking database connection..."
   if psql "$DATABASE_URL" -c '\l' >/dev/null 2>&1; then
     echo "Database OK"
@@ -17,7 +17,7 @@ else
   echo "DATABASE_URL not set; skipping DB check"
 fi
 # example HTTP check (customize)
-if [ -n ""${HEALTH_URL:-}" ]; then
+if [ -n "${HEALTH_URL:-}" ]; then
   echo "Checking HTTP health: $HEALTH_URL"
   if command -v curl >/dev/null 2>&1; then
     STATUS=$(curl -s -o /dev/null -w "%{http_code}" "$HEALTH_URL" || true)

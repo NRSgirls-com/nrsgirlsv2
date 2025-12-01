@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-MODE=""${1:-dev}"" # dev or prod
+MODE="${1:-dev}" # dev or prod
 COMPOSE_FILE="nrsgirls-platform/deployment/docker-compose.yml"
 echo "== deploy.sh (mode=$MODE) =="
 if ! command -v docker >/dev/null 2>&1; then
@@ -31,4 +31,4 @@ if [ "$MODE" = "prod" ]; then
 else
   $DOCKER_COMPOSE_CMD -f "$COMPOSE_FILE" up --build
 fi
-echo "Deployment executed. Use "$DOCKER_COMPOSE_CMD -f $COMPOSE_FILE ps" and logs to inspect."
+echo "Deployment executed. Use '$DOCKER_COMPOSE_CMD -f $COMPOSE_FILE ps' and logs to inspect."

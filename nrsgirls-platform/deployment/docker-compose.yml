@@ -4,13 +4,13 @@ services:
     image: node:18
     working_dir: /app
     volumes:
-      - ./frontend:/app/frontend
-    command: bash -c "cd frontend && yarn install && yarn build"
+      - ../../frontend/nextjs:/app/frontend
+    command: bash -c "cd frontend && yarn install && yarn build && yarn start"
   api:
     image: node:18
     working_dir: /app
     volumes:
-      - ./backend:/app/backend
+      - ../backend:/app/backend
     command: bash -c "cd backend && yarn install && yarn start"
   db:
     image: postgres:15

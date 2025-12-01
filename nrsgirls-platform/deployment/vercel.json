@@ -1,6 +1,9 @@
 {
   "version": 2,
   "builds": [
-    { "src": "frontend/**/*", "use": "@vercel/static-build" }
+    { "src": "frontend/nextjs/package.json", "use": "@vercel/next" }
+  ],
+  "routes": [
+    { "src": "/(.*)", "dest": "/frontend/nextjs/$1" }
   ]
 }

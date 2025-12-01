@@ -8,7 +8,7 @@ if [ -f .env ]; then
   set -a; source .env; set +a
 fi
 for v in "${REQUIRED[@]}"; do
-  if [ -z ""${!v:-}" ]; then
+  if [ -z "${!v:-}" ]; then
     MISSING+=("$v")
   fi
 done
