@@ -31,7 +31,7 @@ export default function Home() {
 
 const styles = {
   main: {
-    minHeight: '100vh',
+    flex: 1,
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
